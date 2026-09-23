@@ -1,80 +1,216 @@
 ---
 import Base from '../layouts/Base.astro';
 
-const publications = [
+type LangText = { zh: string; en: string };
+const L = (zh: string, en: string): LangText => ({ zh, en });
+
+const now: {
+  key: LangText;
+  body: LangText;
+  note?: LangText;
+}[] = [
   {
-    title:
-      'Self-Certification of Representation Adequacy: Sequential Certification at Minimum Task Loss',
-    meta: 'arXiv:2608.02267 [cs.AI] · Aug 2026',
-    url: 'https://arxiv.org/abs/2608.02267',
+    key: L('研究', 'Research'),
+    body: L(
+      '机器学习。近期在做「表示充分性的序列式自认证」，论文挂在下面。',
+      'Machine learning. Currently on sequential self-certification of representation adequacy — paper below.'
+    ),
+  },
+  {
+    key: L('建造', 'Building'),
+    body: L(
+      'NekoDrop——给 macOS 和 Windows 的局域网文件传输。',
+      'NekoDrop — LAN file transfer for macOS & Windows.'
+    ),
+    note: L('Rust · Tauri，可信配对与加密会话', 'Rust · Tauri, trusted pairing, encrypted sessions'),
+  },
+  {
+    key: L('探索', 'Exploring'),
+    body: L(
+      'NekoPapa——AI 陪伴里，「在场」比「聪明」更重要。',
+      'NekoPapa — in AI companions, presence matters more than cleverness.'
+    ),
   },
 ];
 
-const projects = [
+const projects: {
+  name: string;
+  meta: string | LangText;
+  desc: LangText;
+  url?: string;
+}[] = [
   {
     name: 'NekoDrop',
-    meta: 'Local-first LAN file transfer for macOS & Windows — trusted pairing, encrypted sessions, resume support. Rust · Tauri',
+    meta: 'Rust · Tauri',
+    desc: L(
+      '本地优先的局域网文件传输：可信配对、加密会话、断点续传，文件不出门。',
+      'Local-first LAN file transfer — trusted pairing, encrypted sessions, resumable transfers. Your files never leave the house.'
+    ),
     url: 'https://github.com/Hisakazu333/NekoDrop',
   },
   {
     name: 'NekoPapa',
-    meta: 'An exploration of AI companions — presence over cleverness.',
+    meta: L('进行中', 'in progress'),
+    desc: L(
+      '对 AI 陪伴的一次探索：不比谁更聪明，比谁真的在场。',
+      'An exploration of AI companions — not about being clever, about being there.'
+    ),
   },
   {
     name: 'Hisakazu.dev',
-    meta: 'This site — Astro, statically generated, no tracking.',
+    meta: 'Astro',
+    desc: L('本站。静态生成，无追踪。', 'This site. Statically generated, no tracking.'),
     url: 'https://github.com/Hisakazu333/Hisakazu',
   },
 ];
+
+const paper = {
+  title:
+    'Self-Certification of Representation Adequacy: Sequential Certification at Minimum Task Loss',
+  id: 'arXiv:2608.02267 [cs.AI], 2026.',
+  abs: 'https://arxiv.org/abs/2608.02267',
+  pdf: 'https://arxiv.org/pdf/2608.02267',
+  dek: L(
+    '预印本。在最小任务损失下，序列式地认证一个表示是否「足够」。',
+    'Preprint. Sequentially certifying whether a representation is adequate, at minimum task loss.'
+  ),
+};
 ---
 
-<Base title="Zijie Huang">
-  <header>
-    <img class="avatar" src="/avatar.jpeg" alt="Zijie Huang" />
-    <h1>Zijie Huang</h1>
-    <p class="tagline">Independent developer, studying machine learning</p>
-    <p class="email">
-      <a href="mailto:huangzijie@cuyitech.com">huangzijie@cuyitech.com</a>
-    </p>
+<Base title="Zijie Huang · 独立开发者">
+  <header class="site-head">
+    <div class="who">
+      <img src="/avatar.jpeg" alt="Zijie Huang 的照片" width="400" height="400" />
+      <div>
+        <p class="who-name">Zijie Huang</p>
+        <p class="who-role">
+          <span class="l-zh">独立开发者 · 机器学习</span>
+          <span class="l-en">Independent developer · Machine learning</span>
+        </p>
+      </div>
+    </div>
+    <div class="head-tools">
+      <span class="mono clock">
+        <span class="l-zh">本地 </span><span class="l-en">local </span><span class="js-clock">--:--</span>
+      </span>
+      <div class="lang-toggle" role="group" aria-label="语言 / Language">
+        <button class="lang-btn" type="button" data-lang="zh-CN" aria-pressed="true">中</button>
+        <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
   </header>
 
-  <section>
-    <h2>Publications</h2>
-    <ul class="item-list">
-      {
-        publications.map((p) => (
-          <li>
-            <a class="item-title" href={p.url}>{p.title}</a>
-            <span class="item-meta">{p.meta}</span>
-          </li>
-        ))
-      }
-    </ul>
-  </section>
+  <main>
+    <section class="intro">
+      <h1 class="greet">
+        <span class="l-zh">你好，我是 Zijie<span class="dot">。</span></span>
+        <span class="l-en">Hi, I&rsquo;m Zijie<span class="dot">.</span></span><button
+          class="cat-btn"
+          type="button"
+          aria-label="点一下猫 / poke the cat"
+        >
+          <svg viewBox="0 0 64 50" width="38" height="30" aria-hidden="true" focusable="false">
+            <polygon points="12,22 6,3 26,12" fill="var(--fg)"></polygon>
+            <polygon points="52,22 58,3 38,12" fill="var(--fg)"></polygon>
+            <circle cx="32" cy="30" r="19" fill="var(--fg)"></circle>
+            <circle class="eye" cx="24.5" cy="28" r="2.8" fill="var(--bg)"></circle>
+            <circle class="eye" cx="39.5" cy="28" r="2.8" fill="var(--bg)"></circle>
+            <polygon points="29,36 35,36 32,40.5" fill="var(--accent)"></polygon>
+          </svg>
+          <span class="meow"><span class="l-zh">喵。</span><span class="l-en">meow.</span></span>
+        </button>
+      </h1>
+      <p>
+        <span class="l-zh">我是一名独立开发者，也在研究机器学习。我在意两件事：让学习系统的判断可以被检验，让日常工具留在本地、留在自己手里。这一页收着我的近况、论文、项目和联系方式。</span>
+        <span class="l-en">I&rsquo;m an independent developer studying machine learning. I care about two things: making a learning system&rsquo;s judgment verifiable, and keeping everyday tools local and in your own hands. This page holds what I&rsquo;m up to, my paper, projects, and how to reach me.</span>
+      </p>
+    </section>
 
-  <section>
-    <h2>Projects</h2>
-    <ul class="item-list">
+    <section>
+      <p class="label"><span class="l-zh">现在</span><span class="l-en">NOW</span></p>
+      <ul class="now-list">
+        {
+          now.map((item) => (
+            <li>
+              <span class="mono">
+                <span class="l-zh">{item.key.zh}</span>
+                <span class="l-en">{item.key.en}</span>
+              </span>
+              <div class="now-body">
+                <span class="l-zh">{item.body.zh}</span>
+                <span class="l-en">{item.body.en}</span>
+                {item.note && (
+                  <span class="note">
+                    <span class="l-zh">{item.note.zh}</span>
+                    <span class="l-en">{item.note.en}</span>
+                  </span>
+                )}
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section>
+      <p class="label"><span class="l-zh">项目</span><span class="l-en">PROJECTS</span></p>
       {
         projects.map((p) => (
-          <li>
-            {p.url ? (
-              <a class="item-title" href={p.url}>{p.name}</a>
-            ) : (
-              <span class="item-title">{p.name}</span>
+          <article class="project">
+            <div class="project-head">
+              <h3>{p.name}</h3>
+              {typeof p.meta === 'string' ? (
+                <span class="mono">{p.meta}</span>
+              ) : (
+                <span class="mono">
+                  <span class="l-zh">{p.meta.zh}</span>
+                  <span class="l-en">{p.meta.en}</span>
+                </span>
+              )}
+            </div>
+            <p>
+              <span class="l-zh">{p.desc.zh}</span>
+              <span class="l-en">{p.desc.en}</span>
+            </p>
+            {p.url && (
+              <div class="links">
+                <a href={p.url} target="_blank" rel="noopener">
+                  GitHub ↗
+                </a>
+              </div>
             )}
-            <span class="item-meta">{p.meta}</span>
-          </li>
+          </article>
         ))
       }
-    </ul>
-  </section>
+    </section>
 
-  <section>
-    <h2>Elsewhere</h2>
-    <ul class="item-list">
-      <li><a class="item-title" href="https://github.com/Hisakazu333">GitHub</a></li>
-      <li><a class="item-title" href="mailto:huangzijie@cuyitech.com">Email</a></li>
-    </ul>
-  </section>
+    <section>
+      <p class="label"><span class="l-zh">论文</span><span class="l-en">PAPER</span></p>
+      <p class="cite">
+        <span class="authors">Zijie Huang.</span>
+        <em>{paper.title}</em>
+        {paper.id}
+      </p>
+      <p class="paper-dek">
+        <span class="l-zh">{paper.dek.zh}</span>
+        <span class="l-en">{paper.dek.en}</span>
+      </p>
+      <div class="paper-links">
+        <a href={paper.abs} target="_blank" rel="noopener">arXiv ↗</a>
+        <a href={paper.pdf} target="_blank" rel="noopener">PDF ↗</a>
+      </div>
+    </section>
+
+    <section>
+      <p class="label"><span class="l-zh">联系</span><span class="l-en">CONTACT</span></p>
+      <p class="contact-note">
+        <span class="l-zh">最可靠的方式是邮件。聊研究、工具或合作都欢迎。</span>
+        <span class="l-en">Email is the most reliable way — research, tools, or collaborations all welcome.</span>
+      </p>
+      <a class="contact-mail" href="mailto:huangzijie@cuyitech.com">huangzijie@cuyitech.com</a>
+      <p class="contact-alt">
+        <a href="https://github.com/Hisakazu333" target="_blank" rel="noopener">GitHub ↗</a>
+      </p>
+    </section>
+  </main>
 </Base>

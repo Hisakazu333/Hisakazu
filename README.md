@@ -1,12 +1,13 @@
 # hisakazu.dev — Zijie Huang
 
-Personal homepage of Zijie Huang, used for identity verification
-(OpenReview / TMLR). Single minimal page, no JavaScript.
+Personal homepage of Zijie Huang. A single warm page with one cat,
+a bilingual toggle (中/EN), and no tracking.
 
 ## 技术栈
 
 - [Astro](https://astro.build) — 静态站点生成，输出单个 `index.html`
-- 白底 serif 学术风，零 JS
+- 暖纸单栏版式，圆体标题，中英双语切换（偏好存 localStorage）
+- 唯一的脚本：语言切换、本地时钟、猫
 
 ## 开发
 

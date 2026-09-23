@@ -3,36 +3,86 @@ import '../styles/global.css';
 
 interface Props {
   title: string;
+  titleEn?: string;
   description?: string;
 }
 
 const {
   title,
-  description = 'Zijie Huang — personal homepage.',
+  titleEn = 'Zijie Huang · Independent developer',
+  description = 'Zijie Huang — independent developer studying machine learning.',
 } = Astro.props;
+
+const year = new Date().getFullYear();
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN" data-title-en={titleEn}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
     <meta name="description" content={description} />
     <link rel="icon" type="image/jpeg" href="/avatar.jpeg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap"
-      rel="stylesheet"
-    />
     <title>{title}</title>
   </head>
   <body>
-    <main>
+    <div class="page">
       <slot />
-    </main>
-    <footer>
-      <p>&copy; {new Date().getFullYear()} Zijie Huang</p>
-    </footer>
+      <footer class="site-foot">
+        <span>&copy; {year} Zijie Huang · hisakazu.dev</span>
+        <span>
+          <span class="l-zh">这页没有 Cookie，只有一只猫和你的语言偏好。</span>
+          <span class="l-en">No cookies here — just one cat and your language preference.</span>
+        </span>
+      </footer>
+    </div>
+
+    <script is:inline>
+      // 双语切换 · 时钟 · 猫
+      (function () {
+        var root = document.documentElement;
+        var titleZh = document.title;
+        var titleEn = root.dataset.titleEn;
+        var btns = document.querySelectorAll('.lang-btn');
+
+        function setLang(lang, persist) {
+          root.lang = lang;
+          if (titleEn) document.title = lang === 'en' ? titleEn : titleZh;
+          btns.forEach(function (b) {
+            b.setAttribute('aria-pressed', b.dataset.lang === lang ? 'true' : 'false');
+          });
+          if (persist) {
+            try { localStorage.setItem('hz-lang', lang); } catch (e) {}
+          }
+        }
+
+        var saved = null;
+        try { saved = localStorage.getItem('hz-lang'); } catch (e) {}
+        if (saved === 'en' || saved === 'zh-CN') setLang(saved, false);
+
+        btns.forEach(function (b) {
+          b.addEventListener('click', function () { setLang(b.dataset.lang, true); });
+        });
+
+        var cat = document.querySelector('.cat-btn');
+        if (cat) {
+          cat.addEventListener('click', function () {
+            cat.classList.remove('meowed');
+            void cat.offsetWidth;
+            cat.classList.add('meowed');
+          });
+        }
+
+        var clockEls = document.querySelectorAll('.js-clock');
+        function tick() {
+          var d = new Date();
+          var t = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+          clockEls.forEach(function (el) { el.textContent = t; });
+        }
+        tick();
+        setInterval(tick, 15000);
+      })();
+    </script>
   </body>
 </html>
