@@ -9,11 +9,9 @@ interface Props {
 
 const {
   title,
-  titleEn = 'Zijie Huang · Independent developer',
-  description = 'Zijie Huang — independent developer studying machine learning.',
+  titleEn = 'Zijie Huang',
+  description = 'Zijie Huang — Independent Developer & Machine Learning Researcher.',
 } = Astro.props;
-
-const year = new Date().getFullYear();
 ---
 
 <!doctype html>
@@ -25,21 +23,23 @@ const year = new Date().getFullYear();
     <meta name="description" content={description} />
     <link rel="icon" type="image/jpeg" href="/avatar.jpeg" />
     <title>{title}</title>
+    <script is:inline>
+      (function () {
+        try {
+          var saved = localStorage.getItem('hz-lang');
+          if (saved === 'en' || saved === 'zh-CN') {
+            document.documentElement.lang = saved;
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
-    <div class="page">
+    <div class="cv">
       <slot />
-      <footer class="site-foot">
-        <span>&copy; {year} Zijie Huang · hisakazu.dev</span>
-        <span>
-          <span class="l-zh">这页没有 Cookie，只有一只猫和你的语言偏好。</span>
-          <span class="l-en">No cookies here — just one cat and your language preference.</span>
-        </span>
-      </footer>
     </div>
 
     <script is:inline>
-      // 双语切换 · 时钟 · 猫
       (function () {
         var root = document.documentElement;
         var titleZh = document.title;
@@ -57,31 +57,26 @@ const year = new Date().getFullYear();
           }
         }
 
-        var saved = null;
-        try { saved = localStorage.getItem('hz-lang'); } catch (e) {}
-        if (saved === 'en' || saved === 'zh-CN') setLang(saved, false);
+        setLang(root.lang === 'en' ? 'en' : 'zh-CN', false);
 
         btns.forEach(function (b) {
-          b.addEventListener('click', function () { setLang(b.dataset.lang, true); });
+          b.addEventListener('click', function () {
+            setLang(b.dataset.lang, true);
+          });
         });
 
-        var cat = document.querySelector('.cat-btn');
-        if (cat) {
-          cat.addEventListener('click', function () {
-            cat.classList.remove('meowed');
-            void cat.offsetWidth;
-            cat.classList.add('meowed');
+        document.querySelectorAll('[data-copy]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var text = btn.getAttribute('data-copy') || '';
+            if (text && navigator.clipboard) {
+              navigator.clipboard.writeText(text).catch(function () {});
+            }
+            btn.classList.add('copied');
+            setTimeout(function () {
+              btn.classList.remove('copied');
+            }, 1600);
           });
-        }
-
-        var clockEls = document.querySelectorAll('.js-clock');
-        function tick() {
-          var d = new Date();
-          var t = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
-          clockEls.forEach(function (el) { el.textContent = t; });
-        }
-        tick();
-        setInterval(tick, 15000);
+        });
       })();
     </script>
   </body>
