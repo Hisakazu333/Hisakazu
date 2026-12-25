@@ -67,7 +67,7 @@ const projects: {
           <span class="l-zh">软件工程师 · 独立研究者</span>
           <span class="l-en">Software Engineer · Independent Researcher</span>
         </p>
-        <a class="site-pill" href="https://hisakazu.dev">hisakazu.dev</a>
+        {Astro.site && <a class="site-pill" href={Astro.site.href}>{Astro.site.hostname}</a>}
       </div>
     </div>
 
