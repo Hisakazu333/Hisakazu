@@ -23,6 +23,16 @@ const projects: {
 }[] = [
   {
     date: L('2026', '2026'),
+    name: 'NekoCairn',
+    meta: L('开源版筹备中', 'Open-source edition in development'),
+    desc: L(
+      '为 AI 智能体提供长期记忆。通过混合检索找回过往对话中的细节，并追溯到当时的原话。',
+      'Long-term memory for AI agents. Hybrid retrieval finds details in past conversations and links them to the original messages.'
+    ),
+    url: 'https://github.com/Hisakazu333/NekoCairn-OSS',
+  },
+  {
+    date: L('2026', '2026'),
     name: 'NekoLattice',
     meta: L('Rust · Tauri', 'Rust · Tauri'),
     desc: L(
@@ -126,7 +136,7 @@ const projects: {
       <div class="rows">
         {
           projects.map((p) => (
-            <article class="row">
+            <article class="row" id={p.name.toLowerCase()}>
               <div class="row-left">
                 <span class="l-zh">{p.date.zh}</span>
                 <span class="l-en">{p.date.en}</span>
@@ -135,7 +145,7 @@ const projects: {
                 <h3 class="item-title">
                   {p.url ? (
                     <a href={p.url} target="_blank" rel="noopener">
-                      {p.name} <span class="arrow">↗</span>
+                      {p.name} <span class="arrow" aria-hidden="true">↗</span>
                     </a>
                   ) : (
                     p.name
