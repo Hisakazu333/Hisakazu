@@ -199,6 +199,10 @@ html[lang="en"] .lang-btn[data-lang="en"] {
   color: var(--fg);
 }
 
+#experience .item-title {
+  text-wrap: balance;
+}
+
 .item-title a:hover,
 .contact-link:hover {
   text-decoration: underline;
