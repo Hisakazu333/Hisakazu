@@ -4,6 +4,9 @@ import Base from '../layouts/Base.astro';
 type LangText = { zh: string; en: string };
 const L = (zh: string, en: string): LangText => ({ zh, en });
 
+const orcidId = '0009-0005-6887-3160';
+const orcidUrl = `https://orcid.org/${orcidId}`;
+
 const bibtex = `@article{huang2026selfcertification,
   title={Self-Certification of Representation Adequacy: Sequential Certification at Minimum Task Loss},
   author={Huang, Zijie},
@@ -44,7 +47,12 @@ const projects: {
     <div class="profile-main">
       <img class="avatar" src="/avatar.jpeg" alt="Zijie Huang" width="400" height="400" />
       <div class="profile-info">
-        <h1 class="name">Zijie Huang</h1>
+        <div class="profile-heading">
+          <h1 class="name">Zijie Huang</h1>
+          <a class="orcid-icon" href={orcidUrl} target="_blank" rel="me noopener" title={`ORCID iD ${orcidId}`}>
+            <img src="/orcid.svg" width="16" height="16" alt="ORCID iD" />
+          </a>
+        </div>
         <p class="role">
           <span class="l-zh">独立开发者 · 机器学习</span>
           <span class="l-en">Independent Developer · Machine Learning</span>
@@ -167,6 +175,14 @@ const projects: {
           <div class="row-right">
             <a class="contact-link" href="https://github.com/Hisakazu333" target="_blank" rel="noopener">
               Hisakazu333 <span class="arrow">↗</span>
+            </a>
+          </div>
+        </div>
+        <div class="row" id="orcid">
+          <div class="row-left">ORCID</div>
+          <div class="row-right">
+            <a class="contact-link" href={orcidUrl} target="_blank" rel="me noopener" aria-label={`ORCID iD ${orcidId}`}>
+              {orcidId} <span class="arrow" aria-hidden="true">↗</span>
             </a>
           </div>
         </div>

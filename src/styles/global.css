@@ -83,6 +83,17 @@ html[lang="en"] .l-zh { display: none !important; }
   border: 1px solid var(--border);
 }
 
+.profile-heading {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.orcid-icon {
+  flex-shrink: 0;
+  padding: 4px;
+}
+
 .name {
   font-size: 20px;
   font-weight: 500;
